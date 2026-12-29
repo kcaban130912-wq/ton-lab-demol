@@ -1,0 +1,361 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АВТОСТУДИЯ · DEMO — Демо-версия лендинга (Ростов-на-Дону)</title>
+  <meta name="description" content="Демо-версия лендинга студии детейлинга, тонирования автостёкол и оклейки в Ростове-на-Дону.">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            dark: {
+              950: '#090B0E',
+              900: '#0D0F12',
+              800: '#16191F',
+              700: '#1F242D',
+              600: '#2A303C',
+            },
+            amber: {
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0D0F12;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0F12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A303C;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F59E0B;
+    }
+
+    .hero-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    .glass-card {
+      background: rgba(22, 25, 31, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-dark-950">
+
+  <!-- ==================== ШАПКА (HEADER) ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-dark-900/90 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+
+        <!-- Логотип и компактное название -->
+        <a href="#" class="flex items-center gap-2.5 min-w-0 group">
+          <div class="px-2.5 h-9 rounded-lg bg-amber-500 flex items-center justify-center text-dark-950 font-display font-black text-xs tracking-tight shadow-lg shadow-amber-500/20 shrink-0 group-hover:scale-105 transition-transform">
+            АВТО
+          </div>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="font-display font-extrabold text-sm sm:text-lg tracking-wide text-white truncate">
+              АВТОСТУДИЯ · DEMO
+            </span>
+            <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-400 font-display font-extrabold text-[10px] uppercase tracking-wider shrink-0">
+              DEMO
+            </span>
+          </div>
+        </a>
+
+        <!-- Десктоп меню -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300 shrink-0">
+          <a href="#services" class="hover:text-amber-400 transition-colors">Услуги и цены</a>
+          <a href="#about" class="hover:text-amber-400 transition-colors">Преимущества</a>
+          <a href="#reviews" class="hover:text-amber-400 transition-colors">Отзывы</a>
+          <a href="#contacts" class="hover:text-amber-400 transition-colors">Контакты</a>
+        </nav>
+
+        <!-- Правая часть шапки: телефон и оранжевая кнопка WhatsApp -->
+        <div class="hidden sm:flex items-center gap-3 shrink-0">
+          <a href="tel:+70000000000" class="phone-trigger flex items-center gap-2 text-sm font-semibold text-white hover:text-amber-400 transition-colors whitespace-nowrap">
+            <i data-lucide="phone" class="w-4 h-4 text-amber-500"></i>
+            <span>+7 (000) 000-00-00</span>
+          </a>
+          <a href="#" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-dark-950 font-bold text-sm transition-all shadow-lg shadow-amber-500/20 whitespace-nowrap">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Уточнить цену в WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Мобильные кнопки: телефон и меню -->
+        <div class="flex items-center gap-2 sm:hidden shrink-0">
+          <a href="tel:+70000000000" aria-label="Позвонить" class="phone-trigger p-2.5 rounded-xl bg-dark-800 border border-white/10 text-amber-500 active:scale-95 transition-transform">
+            <i data-lucide="phone" class="w-5 h-5"></i>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="p-2.5 rounded-xl bg-dark-800 border border-white/10 text-white">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobile-menu" class="hidden md:hidden bg-dark-800 border-b border-white/10 px-4 pt-2 pb-6 space-y-2.5">
+      <a href="#services" class="mobile-link block py-2.5 px-3 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-amber-400">Услуги и цены</a>
+      <a href="#about" class="mobile-link block py-2.5 px-3 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-amber-400">Преимущества</a>
+      <a href="#reviews" class="mobile-link block py-2.5 px-3 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-amber-400">Отзывы (4.9 ★)</a>
+      <a href="#contacts" class="mobile-link block py-2.5 px-3 rounded-lg text-base font-medium text-gray-200 hover:bg-dark-700 hover:text-amber-400">Контакты и адрес</a>
+      <div class="pt-2 border-t border-white/10 flex flex-col gap-2.5">
+        <a href="tel:+70000000000" class="phone-trigger flex items-center justify-center gap-2 py-3 rounded-xl bg-dark-700 text-white font-semibold">
+          <i data-lucide="phone" class="w-4 h-4 text-amber-500"></i>
+          +7 (000) 000-00-00
+        </a>
+        <a href="#" class="mobile-link flex items-center justify-center gap-2 py-3 rounded-xl bg-amber-500 text-dark-950 font-bold">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Уточнить цену в WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 hero-grid overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-amber-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+        <!-- Левая колонка -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-800/90 border border-amber-500/30 text-xs sm:text-sm">
+            <span class="flex items-center gap-1 text-amber-400 font-bold">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+              4.9
+            </span>
+            <span class="text-gray-300">Яндекс Карты · 28+ отзывов</span>
+            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold text-[11px]">DEMO</span>
+          </div>
+
+          <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-[52px] text-white leading-[1.12] tracking-tight">
+            Детейлинг, тонировка и защита кузова в <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Ростове-на-Дону</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-300 max-w-2xl leading-relaxed">
+            Аккуратная тонировка стёкол <span class="text-white font-medium">без разбора обшивок</span>, антигравийный полиуретан, антихром, полировка и подсветка салона. Демо-версия для автоцентра.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+            <a href="#" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-dark-950 font-bold text-base transition-all shadow-xl shadow-amber-500/20">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+              <span>Уточнить цену в WhatsApp</span>
+            </a>
+            <a href="#services" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-dark-800 hover:bg-dark-700 border border-white/10 text-white font-semibold text-base transition-all">
+              <span>Смотреть прайс</span>
+              <i data-lucide="arrow-down-right" class="w-5 h-5 text-amber-500"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Правая колонка: детализированный векторный силуэт купе/седана -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-gradient-to-b from-dark-800 to-dark-950 border border-white/10 p-5 sm:p-6 shadow-2xl overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent"></div>
+
+            <div class="relative mb-5 rounded-xl bg-dark-950/95 border border-white/10 p-4 overflow-hidden">
+              <!-- Мягкое оранжевое свечение -->
+              <div class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-72 h-28 bg-amber-500/30 rounded-full blur-2xl pointer-events-none"></div>
+              <div class="absolute top-2 right-4 w-32 h-20 bg-amber-400/15 rounded-full blur-xl pointer-events-none"></div>
+
+              <svg viewBox="0 0 460 190" class="w-full h-40 sm:h-44 relative z-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="bodyGrad" x1="20" y1="50" x2="430" y2="150" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#272C37"/>
+                    <stop offset="45%" stop-color="#171A21"/>
+                    <stop offset="75%" stop-color="#2D2212"/>
+                    <stop offset="100%" stop-color="#12151B"/>
+                  </linearGradient>
+                  <linearGradient id="glassGrad" x1="120" y1="52" x2="310" y2="104" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0A0C10"/>
+                    <stop offset="55%" stop-color="#1A1E28"/>
+                    <stop offset="100%" stop-color="#090A0D"/>
+                  </linearGradient>
+                  <linearGradient id="amberEdge" x1="30" y1="115" x2="435" y2="115" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.35"/>
+                    <stop offset="50%" stop-color="#FBBF24"/>
+                    <stop offset="100%" stop-color="#D97706" stop-opacity="0.5"/>
+                  </linearGradient>
+                  <radialGradient id="rimGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#0D0F12" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Отражение на полу -->
+                <ellipse cx="230" cy="166" rx="185" ry="11" fill="url(#rimGlow)"/>
+                <line x1="24" y1="162" x2="436" y2="162" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+
+                <!-- Объёмный кузов купе/седана -->
+                <path d="M36 132 C38 114, 54 104, 88 100 L144 64 C172 48, 226 46, 276 56 L332 84 C378 90, 418 98, 428 118 L424 142 L382 142 C380 113, 332 113, 328 142 L134 142 C130 113, 82 113, 78 142 L42 142 Z"
+                      fill="url(#bodyGrad)" stroke="url(#amberEdge)" stroke-width="2.4" stroke-linejoin="round"/>
+
+                <!-- Блики по капоту и крыше -->
+                <path d="M62 112 Q185 96 398 104" stroke="rgba(255,255,255,0.22)" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M156 66 Q225 56 286 64" stroke="rgba(251,191,36,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+
+                <!-- Тонированное остекление -->
+                <path d="M150 70 L216 61 L214 98 L104 98 Z" fill="url(#glassGrad)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <path d="M225 61 L274 64 L322 88 L334 98 L223 98 Z" fill="url(#glassGrad)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <!-- Диагональный блик на стекле -->
+                <path d="M168 96 L206 64" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M242 96 L274 67" stroke="rgba(255,255,255,0.12)" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- Решётка радиатора и передняя оптика -->
+                <path d="M398 104 L424 114 L416 124 L392 116 Z" fill="#FBBF24" fill-opacity="0.85"/>
+                <path d="M394 122 L422 129 L418 138 L392 134 Z" fill="#1F242D" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"/>
+                <!-- Задний фонарь -->
+                <path d="M40 116 L66 113 L64 124 L38 126 Z" fill="#D97706" fill-opacity="0.7"/>
+
+                <!-- Переднее колесо и многоспицевый диск -->
+                <circle cx="355" cy="140" r="27" fill="#0B0D10" stroke="#F59E0B" stroke-width="2.2"/>
+                <circle cx="355" cy="140" r="19" fill="#16191F" stroke="rgba(255,255,255,0.25)" stroke-width="1.4"/>
+                <circle cx="355" cy="140" r="6" fill="#F59E0B"/>
+                <g stroke="#E5E7EB" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round">
+                  <line x1="355" y1="123" x2="355" y2="157"/>
+                  <line x1="338" y1="140" x2="372" y2="140"/>
+                  <line x1="343" y1="128" x2="367" y2="152"/>
+                  <line x1="367" y1="128" x2="343" y2="152"/>
+                </g>
+
+                <!-- Заднее колесо и многоспицевый диск -->
+                <circle cx="106" cy="140" r="27" fill="#0B0D10" stroke="#F59E0B" stroke-width="2.2"/>
+                <circle cx="106" cy="140" r="19" fill="#16191F" stroke="rgba(255,255,255,0.25)" stroke-width="1.4"/>
+                <circle cx="106" cy="140" r="6" fill="#F59E0B"/>
+                <g stroke="#E5E7EB" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round">
+                  <line x1="106" y1="123" x2="106" y2="157"/>
+                  <line x1="89" y1="140" x2="123" y2="140"/>
+                  <line x1="94" y1="128" x2="118" y2="152"/>
+                  <line x1="118" y1="128" x2="94" y2="152"/>
+                </g>
+              </svg>
+
+              <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-amber-400 font-semibold mt-1 tracking-wide">
+                <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+                <span>Полиуретан · Тонировка · Полировка</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div>
+                <h2 class="font-display font-bold text-base sm:text-lg text-white">АВТОСТУДИЯ · DEMO</h2>
+                <p class="text-xs text-gray-400">Ростов-на-Дону · Демо-версия</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-400 text-xs font-extrabold uppercase tracking-wider shrink-0">
+                DEMO
+              </span>
+            </div>
+
+            <a href="#contacts" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-dark-700 hover:bg-dark-600 text-gray-100 text-sm font-semibold transition-colors whitespace-nowrap">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-500 shrink-0"></i>
+              <span>Адрес и карта (demo)</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== УСЛУГИ И ЦЕНЫ ==================== -->
+  <section id="services" class="py-16 sm:py-24 bg-dark-950/60 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-amber-500 font-semibold text-xs sm:text-sm uppercase tracking-widest">Прайс-лист</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-2">
+            Услуги и стоимость работ
+          </h2>
+          <p class="text-gray-400 text-sm sm:text-base mt-2 max-w-2xl">
+            Базовые цены зависят от класса автомобиля и выбранного материала. Нажмите кнопку в карточке для расчёта в WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="service-filters">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-dark-950 transition-all">
+            Все услуги
+          </button>
+          <button type="button" data-filter="protection" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-gray-300 hover:text-white border border-white/10 transition-all">
+            Оклейка и защита
+          </button>
+          <button type="button" data-filter="tinting" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-gray-300 hover:text-white border border-white/10 transition-all">
+            Тонировка
+          </button>
+          <button type="button" data-filter="detailing" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-dark-800 text-gray-300 hover:text-white border border-white/10 transition-all">
+            Детейлинг и тюнинг
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid">
+
+        <!-- 1. Тонировка стёкол авто -->
+        <article data-category="tinting" class="service-card glass-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-300">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                <i data-lucide="sun-dim" class="w-5 h-5"></i>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-dark-700 text-amber-400 font-display font-bold text-sm">
+                от 1 000 ₽
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Тонировка стёкол авто</h3>
+            <p class="text-sm text-gray-300 leading-relaxed mb-3">
+              Тонирование качественными плёнками <span class="text-white font-medium">без разбора обшивок</span> и снятия стёкол (кроме конструктивных исключений).
+            </p>
+            <div class="p-3 rounded-xl bg-dark-900/90 border border-amber-500/20 text-xs text-amber-300/90 flex items-start gap-2 mb-5">
+              <i data-lucide="info" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i>
+              <span>Важно: автомобили ВАЗ «Самара» и «Классика» не тонируем.</span>
+            </div>
+          </div>
+          <a href="#" class="w-full inline-flex items-
